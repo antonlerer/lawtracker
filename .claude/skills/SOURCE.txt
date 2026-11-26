@@ -1,0 +1,1 @@
+Источник: https://github.com/jakubkrehel/skills (коммит 672ae44). Обновление: скопировать каталог skills/ заново.

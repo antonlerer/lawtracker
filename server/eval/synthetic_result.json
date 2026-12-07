@@ -1,0 +1,1027 @@
+{
+  "n": 110,
+  "TP": 38,
+  "FP": 12,
+  "FN": 0,
+  "TN": 60,
+  "accuracy": 0.891,
+  "precision": 0.76,
+  "recall": 1.0,
+  "f1": 0.864,
+  "rows": [
+    {
+      "company": "Северный Ветер",
+      "change": "pd-local",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников",
+        "Используется внешний сервис обработки данных (кадры, CRM, облако)",
+        "Компания использует облачные хранилища"
+      ]
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "consent",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "cargo",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Отрасль: транспорт и логистика",
+        "Направление деятельности: грузоперевозки",
+        "Направление деятельности: складская логистика"
+      ]
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "hr-docs",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Указана численность сотрудников: 16–100",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: малое предприятие"
+      ]
+    },
+    {
+      "company": "Северный Ветер",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "pd-local",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников"
+      ]
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "consent",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания собирает персональные данные клиентов",
+        "У компании есть интернет-магазин",
+        "Отрасль: интернет-торговля",
+        "Ведутся e-mail и SMS-рассылки"
+      ]
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "hr-docs",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "Указана численность сотрудников: 1–15",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "ads-mark",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Ведутся e-mail и SMS-рассылки",
+        "Продажи через маркетплейсы"
+      ]
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: микро предприятие"
+      ]
+    },
+    {
+      "company": "Лавка Онлайн",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "pd-local",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников",
+        "Используется внешний сервис обработки данных (кадры, CRM, облако)",
+        "Компания использует облачные хранилища"
+      ]
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "consent",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания собирает персональные данные клиентов"
+      ]
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "remote-work",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: есть сотрудники на дистанционной работе",
+        "Есть иностранные сотрудники"
+      ]
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "hr-docs",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Указана численность сотрудников: 16–100",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: малое предприятие"
+      ]
+    },
+    {
+      "company": "Нордтех Софт",
+      "change": "ai-draft",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Компания использует ИИ-сервисы",
+        "Отрасль: IT и технологии"
+      ]
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "pd-local",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников",
+        "Используется внешний сервис обработки данных (кадры, CRM, облако)"
+      ]
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "consent",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания собирает персональные данные клиентов"
+      ]
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "hr-docs",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Указана численность сотрудников: 16–100",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "med-lic",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указана лицензия на медицинскую деятельность",
+        "Отрасль: медицина"
+      ]
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: малое предприятие"
+      ]
+    },
+    {
+      "company": "Хелиос Клиник",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "pd-local",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников"
+      ]
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "consent",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "hr-docs",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "Указана численность сотрудников: 1–15",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "ved",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Компания импортирует товары"
+      ]
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: микро предприятие",
+        "Форма: индивидуальный предприниматель"
+      ]
+    },
+    {
+      "company": "ИП Орлов, оптовые поставки",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "pd-local",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников"
+      ]
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "consent",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "В группе несколько юридических лиц"
+      ]
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "hr-docs",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "Указана численность сотрудников: 101–250",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "small-tax",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Эверест Строй",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "pd-local",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников",
+        "Используется внешний сервис обработки данных (кадры, CRM, облако)",
+        "Указана передача данных за границу",
+        "Компания использует облачные хранилища"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "consent",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания собирает персональные данные клиентов",
+        "Ведутся e-mail и SMS-рассылки"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "foreign-report",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В структуре компании указано иностранное участие",
+        "В группе несколько юридических лиц"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "remote-work",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: есть сотрудники на дистанционной работе"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "hr-docs",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Указана численность сотрудников: 16–100",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "ads-mark",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Ведутся e-mail и SMS-рассылки"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "ved",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Компания экспортирует товары или услуги",
+        "Компания импортирует товары"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: малое предприятие"
+      ]
+    },
+    {
+      "company": "Глобал Трейд РУС",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "pd-local",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников"
+      ]
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "consent",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания собирает персональные данные клиентов"
+      ]
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "remote-work",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: есть сотрудники на дистанционной работе"
+      ]
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "hr-docs",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "Указана численность сотрудников: 1–15",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "small-tax",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Размер компании: микро предприятие"
+      ]
+    },
+    {
+      "company": "Школа Лингва",
+      "change": "ai-draft",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Компания использует ИИ-сервисы"
+      ]
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "pd-local",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "consent",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания собирает персональные данные клиентов",
+        "Ведутся e-mail и SMS-рассылки"
+      ]
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "hr-docs",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "Указана численность сотрудников: 1–15"
+      ]
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "ads-mark",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Направление деятельности: маркетинг и реклама",
+        "Ведутся e-mail и SMS-рассылки"
+      ]
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "ved",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "small-tax",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "Размер компании: микро предприятие"
+      ]
+    },
+    {
+      "company": "Мария Ковалёва, дизайн",
+      "change": "ai-draft",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Компания использует ИИ-сервисы"
+      ]
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "pd-local",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "В профиле указано: компания обрабатывает персональные данные сотрудников",
+        "Используется внешний сервис обработки данных (кадры, CRM, облако)",
+        "Компания использует облачные хранилища"
+      ]
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "consent",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "foreign-report",
+      "expected": 0,
+      "predicted": 1,
+      "kind": "FP",
+      "reasons": [
+        "В группе несколько юридических лиц"
+      ]
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "cargo",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "remote-work",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "hr-docs",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Указана численность сотрудников: более 250",
+        "Компания обрабатывает данные сотрудников"
+      ]
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "ads-mark",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "ved",
+      "expected": 1,
+      "predicted": 1,
+      "kind": "TP",
+      "reasons": [
+        "Компания экспортирует товары или услуги"
+      ]
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "med-lic",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "small-tax",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    },
+    {
+      "company": "Агро-Пром",
+      "change": "ai-draft",
+      "expected": 0,
+      "predicted": 0,
+      "kind": "TN",
+      "reasons": []
+    }
+  ]
+}

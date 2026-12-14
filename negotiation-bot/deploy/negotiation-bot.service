@@ -1,0 +1,23 @@
+# Автозапуск бота на сервере (Ubuntu/Debian, systemd).
+# Установка: см. README.md, шаг 6. Замените /opt/negotiation-bot на свой путь, если он другой.
+[Unit]
+Description=Telegram-бот «Трудные переговоры»
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/negotiation-bot
+ExecStart=/opt/negotiation-bot/.venv/bin/python -m bot
+Restart=on-failure
+RestartSec=5
+# Дополнительная защита: бот не может менять систему, пишет только в свою папку
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/negotiation-bot/data
+
+[Install]
+WantedBy=multi-user.target

@@ -26,6 +26,7 @@ def _int(env: Mapping[str, str], key: str, default: int) -> int:
 class Config:
     bot_token: str
     teacher_ids: frozenset[int]
+    teacher_code: str | None
     gigachat_auth_key: str
     gigachat_scope: str
     gigachat_model: str
@@ -50,8 +51,14 @@ class Config:
             if not part.lstrip("-").isdigit():
                 raise ConfigError(f"TEACHER_IDS: {part!r} - это не число. Нужен числовой Telegram ID")
             ids.add(int(part))
-        if not ids:
-            raise ConfigError("В .env не заполнен TEACHER_IDS (числовой Telegram ID преподавателя)")
+        code = env.get("TEACHER_CODE", "").strip()
+        if code and len(code) < 8:
+            raise ConfigError("TEACHER_CODE слишком короткий: нужно минимум 8 знаков")
+        if not ids and not code:
+            raise ConfigError(
+                "В .env нужно заполнить TEACHER_CODE (секретный код, по которому преподаватель "
+                "получает доступ в боте) или TEACHER_IDS (числовые Telegram ID преподавателей)"
+            )
 
         key = env.get("GIGACHAT_AUTH_KEY", "").strip()
         if not key:
@@ -60,6 +67,7 @@ class Config:
         return cls(
             bot_token=token,
             teacher_ids=frozenset(ids),
+            teacher_code=code or None,
             gigachat_auth_key=key,
             gigachat_scope=env.get("GIGACHAT_SCOPE", "").strip() or "GIGACHAT_API_PERS",
             gigachat_model=env.get("GIGACHAT_MODEL", "").strip() or "GigaChat",

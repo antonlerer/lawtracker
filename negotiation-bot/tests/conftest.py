@@ -43,13 +43,14 @@ async def svc(llm):
     params, cases = load_cases(CASES_PATH)
     db = Database(":memory:")
     await db.open()
-    yield Service(db, llm, params, cases, max_questions=7, max_offers=5, canary="KOD-TEST123")
+    yield Service(db, llm, params, cases, max_questions=7, max_offers=5, canary="KOD-TEST123",
+                  teacher_ids=frozenset({111}), teacher_code="Pereg-2026-kredit")
     await db.close()
 
 
 async def enroll(svc: Service, uid: int, team: str, case_id: int, stage: str | None = "questions"):
     """Быстро провести команду через регистрацию: имя -> кейс -> (этап)."""
-    await svc.start(uid)
+    await svc.choose_student(uid)
     await svc.handle_text(uid, team)
     await svc.confirm_case(uid, case_id)
     if stage:

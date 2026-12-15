@@ -34,6 +34,10 @@ CREATE TABLE IF NOT EXISTS messages (
     content     TEXT NOT NULL,
     created_at  TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS teachers (
+    telegram_id INTEGER PRIMARY KEY,
+    granted_at  TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_messages_user ON messages(telegram_id, id);
 """
 
@@ -179,6 +183,26 @@ class Database:
         ) as cur:
             rows = await cur.fetchall()
         return [self._row_to_session(r) for r in rows]
+
+    # ---------- преподаватели ----------
+    async def add_teacher(self, tg_id: int) -> None:
+        await self.db.execute(
+            "INSERT OR IGNORE INTO teachers(telegram_id, granted_at) VALUES (?, ?)", (tg_id, _now())
+        )
+        await self.db.commit()
+
+    async def remove_teacher(self, tg_id: int) -> bool:
+        cur = await self.db.execute("DELETE FROM teachers WHERE telegram_id=?", (tg_id,))
+        await self.db.commit()
+        return cur.rowcount > 0
+
+    async def is_teacher(self, tg_id: int) -> bool:
+        async with self.db.execute("SELECT 1 FROM teachers WHERE telegram_id=?", (tg_id,)) as cur:
+            return await cur.fetchone() is not None
+
+    async def list_teacher_ids(self) -> list[int]:
+        async with self.db.execute("SELECT telegram_id FROM teachers ORDER BY granted_at, telegram_id") as cur:
+            return [r[0] for r in await cur.fetchall()]
 
     # ---------- сброс ----------
     async def reset_session(self, tg_id: int) -> bool:

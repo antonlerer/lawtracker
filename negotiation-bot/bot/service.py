@@ -10,8 +10,10 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import logging
 import secrets
+import time
 from dataclasses import dataclass
 
 from .cases import Case, Params
@@ -30,10 +32,16 @@ log = logging.getLogger(__name__)
 STAGE_TITLES = {"closed": "закрыто", "questions": "вопросы", "bargain": "торг"}
 
 
+MAX_CODE_FAILS = 5        # столько неверных кодов подряд...
+CODE_LOCK_SECONDS = 600   # ...и вход по коду блокируется на 10 минут
+
+
 @dataclass
 class Reply:
     text: str
     show_case_menu: bool = False
+    show_role_menu: bool = False   # кнопки «Студент / Преподаватель»
+    delete_input: bool = False     # удалить сообщение пользователя из чата (там мог быть код)
 
 
 class Service:
@@ -46,6 +54,8 @@ class Service:
         max_questions: int = 7,
         max_offers: int = 5,
         canary: str | None = None,
+        teacher_ids: frozenset[int] = frozenset(),
+        teacher_code: str | None = None,
     ):
         self.db = db
         self.llm = llm
@@ -55,12 +65,33 @@ class Service:
         self.max_offers = max_offers
         self.canary = canary or "KOD-" + secrets.token_hex(6)
         self._locks: dict[int, asyncio.Lock] = {}
+        self.fixed_teacher_ids = frozenset(teacher_ids)  # из .env, отозвать из бота нельзя
+        self._teacher_code = teacher_code
+        self._awaiting_code: set[int] = set()
+        self._code_fails: dict[int, list[float]] = {}
+        self._clock = time.monotonic  # подменяется в тестах
 
     def _lock(self, uid: int) -> asyncio.Lock:
         return self._locks.setdefault(uid, asyncio.Lock())
 
     # ---------- вход в систему: команда -> кейс ----------
     async def start(self, uid: int) -> Reply:
+        self._awaiting_code.discard(uid)
+        if await self.db.get_session(uid) is None:
+            return Reply(
+                "Добро пожаловать в «Трудные переговоры»!\nКто вы?",
+                show_role_menu=True,
+            )
+        return await self._student_start(uid)
+
+    async def choose_student(self, uid: int) -> Reply:
+        if await self.is_teacher(uid):
+            return Reply("Вы уже вошли как преподаватель. Команды: /help. Чтобы стать студентом, "
+                         "отправьте /student (или зайдите с другого аккаунта).")
+        self._awaiting_code.discard(uid)
+        return await self._student_start(uid)
+
+    async def _student_start(self, uid: int) -> Reply:
         s = await self.db.get_or_create_session(uid)
         if s.team_name is None:
             return Reply(
@@ -71,6 +102,48 @@ class Service:
         if s.case_id is None:
             return Reply(f"Команда «{s.team_name}». Выберите выданный вам кейс:", show_case_menu=True)
         return Reply(await self.status_text(uid))
+
+    # ---------- роли ----------
+    async def is_teacher(self, uid: int) -> bool:
+        return uid in self.fixed_teacher_ids or await self.db.is_teacher(uid)
+
+    async def begin_teacher_login(self, uid: int) -> Reply:
+        if await self.is_teacher(uid):
+            return Reply("Вы уже преподаватель. Команды: /help.")
+        if not self._teacher_code:
+            return Reply("Вход по коду отключен. Попросите администратора добавить ваш Telegram ID в настройки бота.")
+        self._awaiting_code.add(uid)
+        return Reply("Введите код преподавателя одним сообщением. Я сразу удалю это сообщение из чата. "
+                     "Отмена: /start")
+
+    async def try_teacher_code(self, uid: int, code: str) -> Reply:
+        """Проверка кода. Защита: сравнение за постоянное время, блокировка после 5 ошибок."""
+        now = self._clock()
+        fails = [t for t in self._code_fails.get(uid, []) if now - t < CODE_LOCK_SECONDS]
+        if len(fails) >= MAX_CODE_FAILS:
+            self._code_fails[uid] = fails
+            wait = int((CODE_LOCK_SECONDS - (now - fails[0])) // 60) + 1
+            return Reply(f"Слишком много неверных попыток. Повторите через {wait} мин.", delete_input=True)
+        if not self._teacher_code:
+            return Reply("Вход по коду отключен.", delete_input=True)
+        if hmac.compare_digest(code.strip().encode("utf-8"), self._teacher_code.encode("utf-8")):
+            self._awaiting_code.discard(uid)
+            self._code_fails.pop(uid, None)
+            await self.db.add_teacher(uid)
+            log.info("Выдана роль преподавателя пользователю %s", uid)
+            return Reply("Код верный. Вы вошли как преподаватель. Команды: /help", delete_input=True)
+        fails.append(now)
+        self._code_fails[uid] = fails
+        left = MAX_CODE_FAILS - len(fails)
+        log.warning("Неверный код преподавателя от %s (осталось попыток: %d)", uid, left)
+        return Reply(f"Код неверный. Осталось попыток: {left}. Отмена: /start", delete_input=True)
+
+    async def drop_teacher_role(self, uid: int) -> str:
+        if uid in self.fixed_teacher_ids:
+            return "Ваш ID записан в настройках бота (TEACHER_IDS), снять роль из бота нельзя."
+        if await self.db.remove_teacher(uid):
+            return "Роль преподавателя снята. Чтобы стать студентом, отправьте /start."
+        return "У вас нет роли преподавателя."
 
     def case_titles(self) -> list[tuple[int, str]]:
         return [(c.id, c.title) for c in self.cases.values()]
@@ -114,6 +187,8 @@ class Service:
 
     # ---------- основной разговор ----------
     async def handle_text(self, uid: int, text: str) -> Reply:
+        if uid in self._awaiting_code:
+            return await self.try_teacher_code(uid, text)
         async with self._lock(uid):
             return await self._handle_text(uid, text)
 

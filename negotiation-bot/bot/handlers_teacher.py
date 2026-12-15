@@ -7,13 +7,20 @@ from datetime import datetime
 
 from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramAPIError
-from aiogram.filters import Command, CommandObject, CommandStart
+from aiogram.filters import BaseFilter, Command, CommandObject, CommandStart
 from aiogram.types import BufferedInputFile, Message
 
 from .cases import answer_key_text
 from .service import Service
 
 log = logging.getLogger(__name__)
+
+class IsTeacher(BaseFilter):
+    """Пропускает только тех, у кого роль преподавателя (из .env или выданная по коду)."""
+
+    async def __call__(self, message: Message, service: Service) -> bool:
+        return message.from_user is not None and await service.is_teacher(message.from_user.id)
+
 
 HELP = (
     "Панель преподавателя\n\n"
@@ -25,7 +32,11 @@ HELP = (
     "/export <ID> - диалог одной команды\n"
     "/reset <ID> - сбросить команду (удалит ее диалог и счетчики!)\n"
     "/reset_all yes - сбросить ВСЕХ (сначала сделайте /export)\n"
-    "/key - эталонный расчет по кейсам (студентам не показывать)"
+    "/key - эталонный расчет по кейсам (студентам не показывать)\n\n"
+    "Доступ:\n"
+    "/teachers - кто сейчас преподаватель\n"
+    "/remove_teacher <ID> - отозвать роль преподавателя\n"
+    "/student - отказаться от роли преподавателя (если нужно проверить бота как студент)"
 )
 
 STAGE_ANNOUNCE = {
@@ -35,9 +46,9 @@ STAGE_ANNOUNCE = {
 }
 
 
-def make_router(teacher_ids: frozenset[int]) -> Router:
+def make_router() -> Router:
     router = Router(name="teacher")
-    router.message.filter(F.chat.type == "private", F.from_user.id.in_(teacher_ids))
+    router.message.filter(F.chat.type == "private", IsTeacher())
 
     async def broadcast(bot: Bot, service: Service, text: str) -> int:
         sent = 0
@@ -110,6 +121,36 @@ def make_router(teacher_ids: frozenset[int]) -> Router:
             return
         n = await service.db.reset_all()
         await message.answer(f"Сброшено команд: {n}.")
+
+    @router.message(Command("student"))
+    async def on_student(message: Message, service: Service) -> None:
+        await message.answer(await service.drop_teacher_role(message.from_user.id))
+
+    @router.message(Command("teachers"))
+    async def on_teachers(message: Message, service: Service) -> None:
+        fixed = sorted(service.fixed_teacher_ids)
+        granted = await service.db.list_teacher_ids()
+        lines = ["Преподаватели:"]
+        lines += [f"{i} (из настроек бота)" for i in fixed]
+        lines += [f"{i} (вошел по коду)" for i in granted if i not in service.fixed_teacher_ids]
+        await message.answer("\n".join(lines) if len(lines) > 1 else "Преподавателей нет.")
+
+    @router.message(Command("remove_teacher"))
+    async def on_remove_teacher(message: Message, command: CommandObject, service: Service) -> None:
+        arg = (command.args or "").strip()
+        if not arg.lstrip("-").isdigit():
+            await message.answer("Использование: /remove_teacher <Telegram ID> (ID смотрите в /teachers)")
+            return
+        uid = int(arg)
+        if uid in service.fixed_teacher_ids:
+            await message.answer("Этот ID записан в настройках бота (TEACHER_IDS), из бота его не снять.")
+            return
+        ok = await service.db.remove_teacher(uid)
+        await message.answer("Роль снята." if ok else "Такого преподавателя нет.")
+
+    @router.message(F.text & ~F.text.startswith("/"))
+    async def on_plain_text(message: Message) -> None:
+        await message.answer("Вы вошли как преподаватель. Список команд: /help")
 
     @router.message(Command("key"))
     async def on_key(message: Message, service: Service) -> None:

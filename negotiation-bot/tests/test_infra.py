@@ -27,6 +27,14 @@ def test_config_missing_required(drop):
         Config.from_env(env)
 
 
+def test_config_teacher_code_alone_is_enough_and_must_be_long():
+    env = {"BOT_TOKEN": "t", "GIGACHAT_AUTH_KEY": "k", "TEACHER_CODE": "Pereg-2026-kredit"}
+    c = Config.from_env(env)
+    assert c.teacher_code == "Pereg-2026-kredit" and c.teacher_ids == frozenset()
+    with pytest.raises(ConfigError, match="короткий"):
+        Config.from_env({**env, "TEACHER_CODE": "abc"})
+
+
 def test_config_bad_teacher_id():
     with pytest.raises(ConfigError):
         Config.from_env({**ENV, "TEACHER_IDS": "@teacher"})

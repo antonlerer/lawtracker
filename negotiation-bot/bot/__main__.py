@@ -34,15 +34,18 @@ async def run() -> None:
 
     db = Database(cfg.db_path)
     await db.open()
-    service = Service(db, llm, params, cases, cfg.max_questions, cfg.max_offers)
+    service = Service(db, llm, params, cases, cfg.max_questions, cfg.max_offers,
+                      teacher_ids=cfg.teacher_ids, teacher_code=cfg.teacher_code)
 
     bot = Bot(token=cfg.bot_token)
     dp = Dispatcher()
     dp["service"] = service
-    dp.include_router(make_router(cfg.teacher_ids))  # сначала преподаватель
+    dp.include_router(make_router())  # сначала преподаватель
     dp.include_router(make_student_router())
 
-    logging.getLogger(__name__).info("Бот запущен. Кейсов: %d, преподавателей: %d", len(cases), len(cfg.teacher_ids))
+    logging.getLogger(__name__).info(
+        "Бот запущен. Кейсов: %d, вход преподавателя по коду: %s, ID в настройках: %d",
+        len(cases), "включен" if cfg.teacher_code else "выключен", len(cfg.teacher_ids))
     try:
         await dp.start_polling(bot)
     finally:

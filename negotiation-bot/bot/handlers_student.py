@@ -5,7 +5,7 @@ import logging
 
 from aiogram import F, Router
 from aiogram.exceptions import TelegramAPIError
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from .service import Reply, Service
@@ -13,7 +13,7 @@ from .service import Reply, Service
 log = logging.getLogger(__name__)
 
 HELP = (
-    "Команды:\n/start - начать или вернуться\n/status - этап и остаток вопросов и предложений\n\n"
+    "Команды:\n/start - начать или вернуться\n/teacher - войти как преподаватель (нужен код)\n/status - этап и остаток вопросов и предложений\n\n"
     "Этап «Вопросы»: до 7 вопросов, по одному в сообщении.\n"
     "Этап «Торг»: до 5 предложений по условиям кредита.\n"
     "Этапы открывает и закрывает преподаватель."
@@ -26,9 +26,28 @@ def case_menu(service: Service) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
+def role_menu() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(text="Я студент", callback_data="role:student"),
+        InlineKeyboardButton(text="Я преподаватель", callback_data="role:teacher"),
+    ]])
+
+
+def _markup(service: Service, reply: Reply) -> InlineKeyboardMarkup | None:
+    if reply.show_role_menu:
+        return role_menu()
+    if reply.show_case_menu:
+        return case_menu(service)
+    return None
+
+
 async def send_reply(message: Message, service: Service, reply: Reply) -> None:
-    markup = case_menu(service) if reply.show_case_menu else None
-    await message.answer(reply.text, reply_markup=markup)
+    if reply.delete_input:  # в сообщении мог быть секретный код - убираем из чата
+        try:
+            await message.delete()
+        except TelegramAPIError:
+            pass
+    await message.answer(reply.text, reply_markup=_markup(service, reply))
 
 
 def make_router() -> Router:
@@ -39,6 +58,38 @@ def make_router() -> Router:
     async def on_start(message: Message, service: Service) -> None:
         await send_reply(message, service, await service.start(message.from_user.id))
 
+
+    @router.message(Command("teacher"))
+    async def on_teacher(message: Message, command: CommandObject, service: Service) -> None:
+        uid = message.from_user.id
+        if command.args:  # /teacher КОД
+            reply = await service.try_teacher_code(uid, command.args)
+        else:
+            reply = await service.begin_teacher_login(uid)
+        await send_reply(message, service, reply)
+
+    @router.message(Command("student"))
+    async def on_student(message: Message, service: Service) -> None:
+        await send_reply(message, service, await service.choose_student(message.from_user.id))
+
+    @router.callback_query(F.data == "role:student")
+    async def on_role_student(cb: CallbackQuery, service: Service) -> None:
+        reply = await service.choose_student(cb.from_user.id)
+        await _answer_callback(cb, service, reply)
+
+    @router.callback_query(F.data == "role:teacher")
+    async def on_role_teacher(cb: CallbackQuery, service: Service) -> None:
+        reply = await service.begin_teacher_login(cb.from_user.id)
+        await _answer_callback(cb, service, reply)
+
+    async def _answer_callback(cb: CallbackQuery, service: Service, reply: Reply) -> None:
+        if cb.message:
+            try:
+                await cb.message.edit_reply_markup(reply_markup=None)
+            except TelegramAPIError:
+                pass
+            await cb.message.answer(reply.text, reply_markup=_markup(service, reply))
+        await cb.answer()
 
     @router.message(Command("status"))
     async def on_status(message: Message, service: Service) -> None:

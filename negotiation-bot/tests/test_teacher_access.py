@@ -5,7 +5,8 @@ import pytest
 from aiogram import Bot, Dispatcher
 from aiogram.client.session.base import BaseSession
 from aiogram.methods import SendDocument, SendMessage
-from aiogram.types import Chat, Message, Update, User
+from aiogram.methods import AnswerCallbackQuery
+from aiogram.types import CallbackQuery, Chat, Message, Update, User
 
 from bot.handlers_student import make_router as make_student_router
 from bot.handlers_teacher import make_router
@@ -24,6 +25,8 @@ class RecordingSession(BaseSession):
 
     async def make_request(self, bot, method, timeout=None):
         self.sent.append(method)
+        if isinstance(method, AnswerCallbackQuery):
+            return True
         chat_id = getattr(method, "chat_id", 0)
         return Message(message_id=1, date=datetime.now(), chat=Chat(id=chat_id, type="private"),
                        text=getattr(method, "text", None))
@@ -38,7 +41,7 @@ async def env(svc):
     bot = Bot("123456:TEST", session=session)
     dp = Dispatcher()
     dp["service"] = svc
-    dp.include_router(make_router(frozenset({TEACHER})))
+    dp.include_router(make_router())
     dp.include_router(make_student_router())
     counter = iter(range(1, 10_000))
 
@@ -51,11 +54,20 @@ async def env(svc):
         await dp.feed_update(bot, Update(update_id=next(counter), message=msg))
         return [m for m in session.sent if isinstance(m, (SendMessage, SendDocument))]
 
-    return svc, say
+    async def press(uid: int, data: str):
+        session.sent.clear()
+        msg = Message(message_id=next(counter), date=datetime.now(), chat=Chat(id=uid, type="private"),
+                      from_user=User(id=uid, is_bot=True, first_name="bot"), text="menu")
+        cb = CallbackQuery(id=str(next(counter)), from_user=User(id=uid, is_bot=False, first_name="x"),
+                           chat_instance="ci", message=msg, data=data)
+        await dp.feed_update(bot, Update(update_id=next(counter), callback_query=cb))
+        return [m for m in session.sent if isinstance(m, (SendMessage, SendDocument))]
+
+    return svc, say, press
 
 
 async def test_student_cannot_use_teacher_commands(env):
-    svc, say = env
+    svc, say, press = env
     await enroll(svc, 1, "Альфа", 1)
     await svc.handle_text(1, "Вопрос?")
     for cmd in ("/open_questions", "/open_bargain", "/close", "/reset 1", "/reset_all yes", "/export", "/key", "/teams"):
@@ -66,7 +78,7 @@ async def test_student_cannot_use_teacher_commands(env):
 
 
 async def test_teacher_controls_stages_and_students_get_notified(env):
-    svc, say = env
+    svc, say, press = env
     await enroll(svc, 1, "Альфа", 1, stage=None)
     out = await say(TEACHER, "/open_questions")
     assert await svc.db.get_stage() == "questions"
@@ -78,7 +90,7 @@ async def test_teacher_controls_stages_and_students_get_notified(env):
 
 
 async def test_teacher_export_reset_and_key(env):
-    svc, say = env
+    svc, say, press = env
     await enroll(svc, 1, "Альфа", 1)
     await svc.handle_text(1, "Вопрос?")
     out = await say(TEACHER, "/export")
@@ -92,8 +104,10 @@ async def test_teacher_export_reset_and_key(env):
 
 
 async def test_student_text_flow_via_telegram_layer(env):
-    svc, say = env
-    await say(STUDENT, "/start")
+    svc, say, press = env
+    out = await say(STUDENT, "/start")
+    assert out[0].reply_markup is not None  # кнопки «Я студент / Я преподаватель»
+    await press(STUDENT, "role:student")
     out = await say(STUDENT, "Альфа")
     assert "Выберите" in out[0].text and out[0].reply_markup is not None  # кнопки с кейсами
     assert [b.text for row in out[0].reply_markup.inline_keyboard for b in row][0].startswith("1.")

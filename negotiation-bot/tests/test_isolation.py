@@ -66,7 +66,7 @@ async def test_reset_removes_only_target_team(svc):
     assert (await svc.db.get_session(2)).questions_used == 1
     assert len(await svc.db.get_messages(2)) == 3  # приветствие + вопрос + ответ
     # после сброса команда может зарегистрироваться заново и с другим кейсом
-    await svc.start(1)
+    await svc.choose_student(1)
     await svc.handle_text(1, "Альфа-2")
     r = await svc.confirm_case(1, 5)
     assert "Швейный цех" in r.text
